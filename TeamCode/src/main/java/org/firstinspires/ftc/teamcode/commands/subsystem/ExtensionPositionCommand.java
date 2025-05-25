@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.hardware.Robot;
 public class ExtensionPositionCommand extends InstantCommand {
     public ExtensionPositionCommand(int target) {
         super(
-                () -> Robot.getInstance().intakeSubsystem.setTargetExtensionPosition(target)
+                () -> Robot.getInstance().newIntakeSubsystem.setTargetExtensionPosition(target)
         );
     }
 }
