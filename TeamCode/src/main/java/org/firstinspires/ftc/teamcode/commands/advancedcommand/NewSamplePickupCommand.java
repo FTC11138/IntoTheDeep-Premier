@@ -15,7 +15,8 @@ import org.firstinspires.ftc.teamcode.util.Constants;
 import org.firstinspires.ftc.teamcode.util.Globals;
 
 public class NewSamplePickupCommand extends SequentialCommandGroup {
-    public NewSamplePickupCommand() {
+    public
+    NewSamplePickupCommand() {
         super(
 //                new ConditionalCommand(
 //                        new SequentialCommandGroup(
