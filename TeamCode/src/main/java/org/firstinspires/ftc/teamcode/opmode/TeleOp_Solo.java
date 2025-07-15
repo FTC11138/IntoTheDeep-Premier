@@ -244,8 +244,14 @@ public class TeleOp_Solo extends CommandOpMode {
             CommandScheduler.getInstance().schedule(new SequentialCommandGroup(
 //                    new RotateAlignCommand(),
 //                    new WaitCommand(300),
-                    new NewSamplePickupCommand(),
-                    new NewIntakePullBackCommand(),
+                    new ConditionalCommand(
+                            new SequentialCommandGroup(
+                                    new NewSamplePickupCommand(),
+                                    new NewIntakePullBackCommand()
+                            ),
+                            new InstantCommand(),
+                            () -> Robot.getInstance().data.intaking
+                    ),
                     new NewSampleTransferCommand()
             ));
 //            CommandScheduler.getInstance().schedule(new SampleTransferCommand());
@@ -260,6 +266,7 @@ public class TeleOp_Solo extends CommandOpMode {
         }
 
         if (leftTrigger && !lastLeftTrigger) {
+            CommandScheduler.getInstance().cancel(new NewSampleTransferCommand(), new NewIntakePullBackCommand(), new NewSamplePickupCommand());
             CommandScheduler.getInstance().schedule(new NewIntakePushOutCommand(Constants.extIntake));
         }
 
