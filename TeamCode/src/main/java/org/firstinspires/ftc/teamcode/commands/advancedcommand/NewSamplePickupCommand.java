@@ -18,36 +18,10 @@ public class NewSamplePickupCommand extends SequentialCommandGroup {
     public
     NewSamplePickupCommand() {
         super(
-//                new ConditionalCommand(
-//                        new SequentialCommandGroup(
-//                                new NewIntakePushOutCommand(300),
-//                                new WaitCommand(500)
-//                        ),
-//                        new InstantCommand(),
-//                        () -> Robot.getInstance().data.intaking
-//                ),
-//                new NewSampleAlignCommand(), will need later, we have no camera currently -----------------------------------------------------------------
-
                 new ClawStateCommand(NewIntakeSubsystem.ClawState.OPEN_WIDE),
-                new SequentialCommandGroup(
-                        new RotateAlignCommand(),
-                        new ExtensionJumpCommand(1, (int) Robot.getInstance().cameraSubsystem.getExtDistanceSample()),
-                        new WaitCommand(300)
-                ),
-//                new ConditionalCommand(
-//                        new SequentialCommandGroup(
-//                                new RotateAlignCommand(),
-//                                new ExtensionJumpCommand(1, (int) Robot.getInstance().cameraSubsystem.getExtDistanceSample()),
-//                                new WaitCommand(300)
-//                        ),
-//                        new ExtensionJumpCommand(-1, Constants.extGrabJump),
-//                        () -> !Globals.IS_AUTO
-//
-//                ),
-
                 new NewArmStateCommand(NewIntakeSubsystem.ArmState.DOWN),
                 new WristStateCommand(NewIntakeSubsystem.WristState.GRAB),
-                new WaitCommand(200),
+                new WaitCommand(100),
                 new ClawStateCommand(NewIntakeSubsystem.ClawState.CLOSE),
                 new WaitCommand(200),
                 new ArmStateCommand(NewIntakeSubsystem.ArmState.FLAT)
