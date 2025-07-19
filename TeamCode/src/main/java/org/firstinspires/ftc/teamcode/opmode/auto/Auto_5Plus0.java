@@ -42,6 +42,7 @@ import org.firstinspires.ftc.teamcode.hardware.Robot;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.DepositSubsystem;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.NewIntakeSubsystem;
+import org.firstinspires.ftc.teamcode.pedroPathing.constants.FConstants;
 import org.firstinspires.ftc.teamcode.util.Constants;
 import org.firstinspires.ftc.teamcode.util.Globals;
 import org.firstinspires.ftc.teamcode.util.PoseConstants;
@@ -55,9 +56,9 @@ public class Auto_5Plus0 extends LinearOpMode {
 
     //Pose(111.5, 7.5, Math.toRadians(180));
 
-    public static double score1X = 129;
-    public static double score1Y = 14.8;
-    public static double score1Degrees = 126;
+    public static double score1X = 128;
+    public static double score1Y = 14;
+    public static double score1Degrees = 135;
 
     public static double score2X = score1X;
     public static double score2Y = score1Y;
@@ -71,30 +72,30 @@ public class Auto_5Plus0 extends LinearOpMode {
     public static double score4Y = score1Y;
     public static double score4Degrees = score1Degrees;
 
-    public static double score5X = 130;
+    public static double score5X = 128;
     public static double score5Y = 14;
-    public static double score5Degrees = 130;
+    public static double score5Degrees = 135;
 
 
-    public static double sample1x = 126.9;
+    public static double sample1x = 124;
     public static double sample1y = 20;
-    public static double sample1degrees = 98.7;
-    public static int sample1ext = 900;
+    public static double sample1degrees = 90;
+    public static int sample1ext = 1050;
 
-    public static double sample2x = 131.4;
-    public static double sample2y = 17.46;
+    public static double sample2x = 131;
+    public static double sample2y = 17;
     public static double sample2degrees = 90;
-    public static int sample2ext = 1000;
+    public static int sample2ext = 1150;
 
     public static double sample3x = 130.1;
     public static double sample3y = 20.4;
-    public static double sample3degrees = 62.5;
-    public static int sample3ext = 1100;
+    public static double sample3degrees = 64;
+    public static int sample3ext = 1200;
 
     public static double sample4x = 71.6;
-    public static double sample4y = 48;
+    public static double sample4y = 42;
     public static double sample4degrees = 90;
-    public static int submersibleExt = 400;
+    public static int submersibleExt = 1200;
 
 
     public static Path preload;
@@ -142,7 +143,6 @@ public class Auto_5Plus0 extends LinearOpMode {
         Robot robot = Robot.getInstance();
 
         Globals.IS_AUTO = true;
-        FollowerConstants.pathEndTimeoutConstraint = 500;
 
         robot.initialize(hardwareMap, telemetry);
         CommandScheduler.getInstance().reset();
@@ -172,7 +172,8 @@ public class Auto_5Plus0 extends LinearOpMode {
                             )),
                         new DropSampleCommand(),
                         new PathCommand(sample1Path).alongWith(new LiftDownCommand()),
-                        new NewSamplePickupCommand(),
+                        new WaitCommand(100),
+                        new NewSamplePickupCommandAuto(),
                         new PathCommand(sample1ScorePath).alongWith(
                                 new SequentialCommandGroup(
                                         new NewIntakePullBackCommand(),
@@ -186,7 +187,8 @@ public class Auto_5Plus0 extends LinearOpMode {
                         new DropSampleCommand(),
 
                         new PathCommand(sample2Path).alongWith(new LiftDownCommand()),
-                        new NewSamplePickupCommand(),
+                        new WaitCommand(100),
+                        new NewSamplePickupCommandAuto(),
                         new PathCommand(sample2ScorePath).alongWith(
                                 new SequentialCommandGroup(
                                         new NewIntakePullBackCommand(),
@@ -200,6 +202,7 @@ public class Auto_5Plus0 extends LinearOpMode {
                         new DropSampleCommand(),
 
                         new PathCommand(sample3Path).alongWith(new LiftDownCommand()),
+                        new WaitCommand(100),
                         new NewSamplePickupCommandAuto(),
                         new RotateStateCommand(SAMPLE3PICKUP),
                         new PathCommand(sample3ScorePath).alongWith(
@@ -213,7 +216,7 @@ public class Auto_5Plus0 extends LinearOpMode {
                         ),
                         new DropSampleCommand(),
                         new LiftDownCommand(),
-                        new PathCommand(submersiblePath).alongWith(new NewIntakePushOutCommand(submersibleExt)).alongWith(new LiftDownCommand()),
+                        new PathCommand(submersiblePath).alongWith(new NewIntakePushOutCommand(submersibleExt)),
                         new WaitCommand(500),
                         new NewSamplePickupCommandSub(),
                         new PathCommand(submersibleScorePath).alongWith(
@@ -222,35 +225,14 @@ public class Auto_5Plus0 extends LinearOpMode {
                                         new WaitCommand(500),
                                         new NewSampleTransferCommand(),
                                         new LiftUpCommand(),
-                                        new NewIntakePushOutCommand(submersibleExt),
                                         new WaitCommand(500)
+                                )
+                        ),
+                        new DropSampleCommand(),
+                        new LiftDownCommand()
 
                 )
-
-
-
-//                        new SequentialCommandGroup(
-//                        new WaitCommand(300),
-//                        new NewSamplePickupCommand(),
-//                        new WaitCommand(300),
-//                        new RotateStateCommand(NewIntakeSubsystem.RotateState.HORIZONTAL),
-//                        new NewIntakePullBackCommand(),
-//                        new NewSampleTransferCommand(),
-//                        ),
-//
-//                        new WaitCommand(1500),
-//                        new PathCommand(sample1ScorePath)
-//                                .alongWith(
-//                                        new SequentialCommandGroup(
-//                                                new LiftUpCommand(),
-//                                                new WaitCommand(700)
-//                                        )
-//                                ),
-//                        new DropSampleCommand(),
-//                        new LiftDownCommand()
-
-                )
-        ));
+        );
 
         while (opModeIsActive() && !isStopRequested()) {
             CommandScheduler.getInstance().run();
