@@ -60,7 +60,7 @@ public class NewTestingSampleAngleProcessor implements VisionProcessor {
     public static Scalar blueLow = new Scalar(100, 150, 100);
     public static Scalar blueHigh = new Scalar(130, 255, 255);
 
-    // ===== Internals =====
+
     private Mat cameraMatrix, distCoeffs;
     private Mat homography; // 3x3
     private boolean homographyDirty = true;
@@ -110,14 +110,14 @@ public class NewTestingSampleAngleProcessor implements VisionProcessor {
             imageWidth = WARP_WIDTH;
             imageHeight = WARP_HEIGHT;
 
-            // default ROI to full frame if out of bounds
+
             ROI_X = clamp(ROI_X, 0, imageWidth);
             ROI_Y = clamp(ROI_Y, 0, imageHeight);
             ROI_WIDTH = clamp(ROI_WIDTH, 1, imageWidth - ROI_X);
             ROI_HEIGHT = clamp(ROI_HEIGHT, 1, imageHeight - ROI_Y);
         }
 
-        // 3) Warp to flat view
+
         Mat topDown = new Mat();
         Imgproc.warpPerspective(
                 undistorted,
@@ -152,7 +152,7 @@ public class NewTestingSampleAngleProcessor implements VisionProcessor {
         Imgproc.erode(mask, mask, new Mat(), new Point(-1, -1), 2);
         Imgproc.dilate(mask, mask, new Mat(), new Point(-1, -1), 2);
 
-        // 5) Apply ROI for search
+
         Rect roi = sanitizeRoi(new Rect(ROI_X, ROI_Y, ROI_WIDTH, ROI_HEIGHT), topDown.cols(), topDown.rows());
         Mat roiMask = new Mat(mask, roi);
 
@@ -169,7 +169,7 @@ public class NewTestingSampleAngleProcessor implements VisionProcessor {
         for (MatOfPoint contour : contours) {
             double area = Imgproc.contourArea(contour);
             if (area > 500) {
-                // contour coords are relative to ROI; offset to global
+
                 RotatedRect rect = Imgproc.minAreaRect(new MatOfPoint2f(contour.toArray()));
                 rect.center.x += roi.x;
                 rect.center.y += roi.y;
@@ -194,7 +194,7 @@ public class NewTestingSampleAngleProcessor implements VisionProcessor {
             dy = closestRect.center.y - centerY;
             foundBlock = true;
 
-            // Determine color at center
+
             int cx = (int) Math.round(closestRect.center.x);
             int cy = (int) Math.round(closestRect.center.y);
             double r1 = redMask1 != null && !redMask1.empty() && inBounds(redMask1, cx, cy) ? redMask1.get(cy, cx)[0] : 0;
@@ -228,7 +228,7 @@ public class NewTestingSampleAngleProcessor implements VisionProcessor {
         if (blueMask != null) blueMask.release();
         if (roiMask != null) roiMask.release();
 
-        // push final annotated flat image
+
         topDown.copyTo(input);
 
         // release temps
@@ -252,14 +252,14 @@ public class NewTestingSampleAngleProcessor implements VisionProcessor {
         );
         distCoeffs.put(0, 0, Constants.k1, Constants.k2, Constants.p1, Constants.p2, Constants.k3);
 
-        // initial dimensions
+
         imageWidth = WARP_WIDTH;
         imageHeight = WARP_HEIGHT;
 
-        // default ROI to full frame
+
         ROI_X = 0; ROI_Y = 0; ROI_WIDTH = WARP_WIDTH; ROI_HEIGHT = WARP_HEIGHT;
 
-        homographyDirty = true; // compute on first frame
+        homographyDirty = true;
     }
 
     @Override
